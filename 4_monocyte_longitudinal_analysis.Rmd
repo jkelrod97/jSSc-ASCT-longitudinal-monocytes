@@ -213,6 +213,8 @@ intersect_sig <- results_sig[results_sig$name %in% intersect_list, ]
 
 # Split the dataframe into a list of sub-dataframes: upregulated, downregulated genes
 intersect_results_list <- split(intersect_sig, intersect_sig$direction)
+# How many up & how many down?
+intersect_results_list %>% lapply(nrow)
 
 # Check directions of unique CD14+ and CD16+ genes
 results_sig[results_sig$name %in% setdiff(CD14_match_list, intersect_list), ] %>% pull(direction) %>% table()
