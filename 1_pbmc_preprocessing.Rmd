@@ -716,14 +716,14 @@ We only consider expression in patients, as we do not include healthy controls i
 # # Subset RNA assay
 # scler_pbmc_r[["RNA"]] <- subset(scler_pbmc_r[["RNA"]], features = keep_genes)
 # 
-# # How many genes after filtering? 17198
+# # How many genes after filtering? 17602
 # print(paste0("Genes after filtering: ", nrow(scler_pbmc_r[["RNA"]])))
 # 
 # # Save H5
 # SaveH5Seurat(scler_pbmc_r, paste0(project_path, "data/h5seurat/scler_pbmc_r_5"))
 ```
 
-After filtering, we have 17,198 genes.
+After filtering, we have 17,602 genes.
 
 5) Normalize & scale RNA data
 
