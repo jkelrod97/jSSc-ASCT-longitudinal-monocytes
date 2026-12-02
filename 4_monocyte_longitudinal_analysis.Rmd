@@ -894,7 +894,7 @@ pathway_genes_up <- heat_df_up$gene %>% levels()
 # Special genes of interest
 special_up <- c("PTPN22", "CD163")
 # Take union
-up_highlight <- union(top10_up, pathway_genes_up, special_up)
+up_highlight <- Reduce(union, list(top10_up, pathway_genes_up, special_up))
 # We don't want to show genes without a name
 up_highlight <- up_highlight[!grepl("ENSG", up_highlight)]
 
@@ -905,7 +905,7 @@ pathway_genes_down <- heat_df_down$gene %>% levels()
 # Special genes of interest
 special_down <- c("JUND", "MEX3C")
 # Take union
-down_highlight <- union(top10_down, pathway_genes_down, special_down)
+down_highlight <- Reduce(union, list(top10_down, pathway_genes_down, special_down))
 # We don't want to show genes without a name
 down_highlight <- down_highlight[!grepl("ENSG", down_highlight)]
 
@@ -955,7 +955,7 @@ legend.box.background = element_rect(color = "black")) +
   scale_color_manual(values = c("red3", "#00AFBB", "grey")) +
   labs(x = expression("log"[2]*"FC"), y = expression("-log"[10]*"p-value")) + 
   scale_x_continuous(breaks = seq(-10, 10, 2)) +
-  geom_label_repel(#max.overlaps = Inf,
+  geom_label_repel(max.overlaps = Inf,
                   # size = rel(3),
                   box.padding = 0.3,
                   force = 4,
@@ -1627,7 +1627,7 @@ DimPlot(monocytes_r,
     values = c("Unselected" = "grey80", "Group_1" = "red"),
     breaks = "Group_1",
     # Wrap onto two lines so the legend fits within the 4-inch-wide figure
-    labels = str_wrap("CD14+ CCL2+ PPARG+ CCL7+ TNFRSF12A+ CD109+", width = 25)
+    labels = str_wrap("CD14+ CCL2+ PPARG+ CCL7+ CD109+", width = 25)
   ) +
   labs(color = NULL, x = "WNN UMAP 1", y = "WNN UMAP 2") +
   theme(legend.position = "bottom",
@@ -1865,7 +1865,7 @@ clus7_prop_plot <- ggplot(aes(y = Proportion, x = Group, fill = Health), data = 
         text = element_text(size = 28),
           axis.text.x = element_text(angle = 45, hjust = 1),
         axis.title.x = element_blank()) +
-  labs(y = str_wrap("Proportion of CD14+ CCL2+ PPARG+ CCL7+ TNFRSF12A+ CD109+ monocytes", width = 25))
+  labs(y = str_wrap("Proportion of CD14+ CCL2+ PPARG+ CCL7+ CD109+ monocytes", width = 25))
 
 # Save as PNG
 ggsave(paste0(project_path, "figures/4_monocyte_longitudinal_analysis/clus7_prop_plot.png"), clus7_prop_plot, width = 7, height = 7)
@@ -1907,7 +1907,7 @@ clus7_prop_plot_lib <- ggplot(aes(y = Proportion, x = Library, fill = Health), d
         text = element_text(size = 28),
           axis.text.x = element_text(angle = 45, hjust = 1),
         axis.title.x = element_blank()) +
-  labs(y = str_wrap("Proportion of CD14+ CCL2+ PPARG+ CCL7+ TNFRSF12A+ CD109+ monocytes", width = 25))
+  labs(y = str_wrap("Proportion of CD14+ CCL2+ PPARG+ CCL7+ CD109+ monocytes", width = 25))
 
 # Save as PNG
 ggsave(paste0(project_path, "figures/4_monocyte_longitudinal_analysis/clus7_prop_plot_lib.png"), clus7_prop_plot_lib, width = 7, height = 7)
@@ -1941,7 +1941,7 @@ clus7_prop_plot_health <- ggplot(aes(y = Proportion, x = Health, fill = Health),
         text = element_text(size = 28),
           axis.text.x = element_text(angle = 45, hjust = 1),
         axis.title.x = element_blank()) +
-  labs(y = str_wrap("Proportion of CD14+ CCL2+ PPARG+ CCL7+ TNFRSF12A+ CD109+ monocytes", width = 25))
+  labs(y = str_wrap("Proportion of CD14+ CCL2+ PPARG+ CCL7+ CD109+ monocytes", width = 25))
 
 # Save as PNG
 ggsave(paste0(project_path, "figures/4_monocyte_longitudinal_analysis/clus7_prop_plot_health.png"), clus7_prop_plot_health, width = 7, height = 7)
