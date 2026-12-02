@@ -1480,15 +1480,15 @@ monocytes_r@meta.data <- monocytes_r@meta.data %>%
   mutate(
     bio_annotation = case_when(
       # Marker genes = highlighted genes in data/annotation_deg_CSVs/monocyte_annotation/<cell type>/cluster_<n>.xlsx
-      seurat_clusters == 0 ~ "0. CD14+ CXCL8+ TNFAIP6+ IL1B+ TNFAIP3+ PADI4+",
-      seurat_clusters == 1 ~ "1. CD14+ S100A12+ CSF3R+ NCF1+ ALOX5AP+ TREM1+",
-      seurat_clusters == 2 ~ "2. CD14+ S100A8+ S100A9+ RNASE2+ RETN+",
-      seurat_clusters == 3 ~ "3. CD14+ CCL3+ F13A1+ EREG+ FCER1A+",
+      seurat_clusters == 0 ~ "0. CD14+ CXCL8+ TNFAIP6+ IL1B+",
+      seurat_clusters == 1 ~ "1. CD14+ S100A12+ CSF3R+ TREM1+",
+      seurat_clusters == 2 ~ "2. CD14+ S100A8+ S100A9+",
+      seurat_clusters == 3 ~ "3. CD14+ CCL3+ EREG+ FCER1A+",
       seurat_clusters == 4 ~ "4. CD16+ CDKN1C+ SIGLEC10+ C1QA+",
-      seurat_clusters == 5 ~ "5. CD16+ HLA-DPB1+ HLA-DRB1+ CD74+ HLA-DQA1+",
-      seurat_clusters == 6 ~ "6. CD14+ CD99+ LGALS2+ SERPINE1+ IGFBP7+",
-      seurat_clusters == 7 ~ "7. CD14+ CCL2+ PPARG+ CCL7+ TNFRSF12A+ CD109+",
-      seurat_clusters == 8 ~ "8. CD14+ IFI44L+ SIGLEC1+ RSAD2+ IRF7+ TNFSF13B+",
+      seurat_clusters == 5 ~ "5. CD16+ HLA-DPB1+ HLA-DRB1+ CD74+",
+      seurat_clusters == 6 ~ "6. CD14+ CD99+ LGALS2+ SERPINE1+",
+      seurat_clusters == 7 ~ "7. CD14+ CCL2+ PPARG+ CCL7+ CD109+",
+      seurat_clusters == 8 ~ "8. CD14+ IFI44L+ SIGLEC1+ IRF7+",
       TRUE ~ paste0(seurat_clusters, ". ", cell_type)
     )
   )
@@ -1564,15 +1564,15 @@ Now we make a dotplot showing these markers:
 # Markers to show
 # Marker genes per cluster (names = cluster numbers)
 bio_marker_groups <- list(
-    "0" = c("CXCL8", "TNFAIP6", "IL1B", "TNFAIP3", "PADI4"),
-    "1" = c("S100A12", "CSF3R", "NCF1", "ALOX5AP", "TREM1"),
-    "2" = c("S100A8", "S100A9", "RNASE2", "RETN"),
-    "3" = c("CCL3", "F13A1", "EREG", "FCER1A"),
+    "0" = c("CXCL8", "TNFAIP6", "IL1B"),
+    "1" = c("S100A12", "CSF3R", "TREM1"),
+    "2" = c("S100A8", "S100A9"),
+    "3" = c("CCL3", "EREG", "FCER1A"),
     "4" = c("CDKN1C", "SIGLEC10", "C1QA"),
-    "5" = c("HLA-DPB1", "HLA-DRB1", "CD74", "HLA-DQA1"),
-    "6" = c("CD99", "LGALS2", "SERPINE1", "IGFBP7"),
-    "7" = c("CCL2", "PPARG", "CCL7", "TNFRSF12A", "CD109"),
-    "8" = c("IFI44L", "SIGLEC1", "RSAD2", "IRF7", "TNFSF13B")
+    "5" = c("HLA-DPB1", "HLA-DRB1", "CD74"),
+    "6" = c("CD99", "LGALS2", "SERPINE1"),
+    "7" = c("CCL2", "PPARG", "CCL7", "CD109"),
+    "8" = c("IFI44L", "SIGLEC1", "IRF7")
 )
 bio_markers <- unlist(bio_marker_groups, use.names = FALSE)
 
