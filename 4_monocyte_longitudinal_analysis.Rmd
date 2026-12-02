@@ -891,8 +891,10 @@ Now, we'll make some volcano plots showing DEGs that go up and down over time si
 top10_up <- results %>% arrange(pval) %>% filter(lfc > 0.5) %>% pull(name) %>% head(10)
 # Key upward pathway genes
 pathway_genes_up <- heat_df_up$gene %>% levels()
+# Special genes of interest
+special_up <- c("PTPN22", "CD163")
 # Take union
-up_highlight <- union(top10_up, pathway_genes_up)
+up_highlight <- union(top10_up, pathway_genes_up, special_up)
 # We don't want to show genes without a name
 up_highlight <- up_highlight[!grepl("ENSG", up_highlight)]
 
@@ -900,8 +902,12 @@ up_highlight <- up_highlight[!grepl("ENSG", up_highlight)]
 top10_down <- results %>% arrange(pval) %>% filter(lfc < -0.5) %>% pull(name) %>% head(10)
 # Key downward pathway genes
 pathway_genes_down <- heat_df_down$gene %>% levels()
+# Special genes of interest
+special_down <- c("JUND", "MEX3C")
 # Take union
-down_highlight <- union(top10_down, pathway_genes_down)
+down_highlight <- union(top10_down, pathway_genes_down, special_down)
+# We don't want to show genes without a name
+down_highlight <- down_highlight[!grepl("ENSG", down_highlight)]
 
 # Create new data frame for plotting (mutation of results from pb offset)
 volc_results <- results %>%
