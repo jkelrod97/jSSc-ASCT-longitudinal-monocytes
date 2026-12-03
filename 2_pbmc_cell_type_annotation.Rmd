@@ -715,3 +715,9 @@ tb <- subset(scler_pbmc_r, cell_type == "T/B biphenotypic")
 (scler_pbmc_r$health %>% table()) / sum((scler_pbmc_r$health %>% table()))
 ```
 
+Also take a look at overall cell-type proportions:
+
+```{r}
+(scler_pbmc_r$cell_type %>% table()) / sum(scler_pbmc_r$cell_type %>% table())
+```
+
