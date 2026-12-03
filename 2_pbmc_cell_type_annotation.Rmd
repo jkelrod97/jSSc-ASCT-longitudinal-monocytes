@@ -718,6 +718,12 @@ tb <- subset(scler_pbmc_r, cell_type == "T/B biphenotypic")
 Also take a look at overall cell-type proportions:
 
 ```{r}
+          #    monocyte                B cell      T/B biphenotypic           CD4+ T cell 
+          # 0.500828570           0.226994487           0.013798235           0.100781224 
+          # CD8+ T cell natural killer/T cell        natural killer                   mDC 
+          # 0.049105482           0.004667050           0.070715953           0.022963239 
+          #         pDC                  HSPC              platelet 
+          # 0.004802327           0.003348101           0.001995333 
 (scler_pbmc_r$cell_type %>% table()) / sum(scler_pbmc_r$cell_type %>% table())
 ```
 
