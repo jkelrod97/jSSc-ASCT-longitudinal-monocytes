@@ -364,3 +364,38 @@ write_csv(counts_by_timepoint, paste0(project_path, "data/cell_count_csvs/monocy
 write_csv(counts_by_library, paste0(project_path, "data/cell_count_csvs/monocytes_counts_by_library.csv"))
 ```
 
+Let's explore the unusual subpopulations:
+
+```{r}
+# Subset out special populations
+m_B <- subset(monocytes_r, cell_type == "B-like")
+m_NK <- subset(monocytes_r, cell_type == "NK-like")
+m_T <- subset(monocytes_r, cell_type == "T-like")
+
+# Get SSc / healthy composition
+
+# B-like:
+#   healthy       SSc 
+# 0.1226054 0.8773946 
+(m_B$health %>% table()) / sum((m_B$health %>% table()))
+# NK-like:
+#   healthy       SSc 
+# 0.1833333 0.8166667
+(m_NK$health %>% table()) / sum((m_NK$health %>% table()))
+# T-like
+#   healthy       SSc 
+# 0.0617284 0.9382716 
+(m_T$health %>% table()) / sum((m_T$health %>% table()))
+# Compare to composition for all monocytes
+#   healthy       SSc 
+# 0.2212168 0.7787832 
+(monocytes_r$health %>% table()) / sum((monocytes_r$health %>% table()))
+
+# Now look at how these populations change over time following transplant
+((m_B$group %>% table()) / (monocytes_r$group %>% table())) %>% plot()
+((m_NK$group %>% table()) / (monocytes_r$group %>% table())) %>% plot()
+((m_T$group %>% table()) / (monocytes_r$group %>% table())) %>% plot()
+
+
+```
+
