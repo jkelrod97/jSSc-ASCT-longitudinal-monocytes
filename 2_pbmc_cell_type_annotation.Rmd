@@ -697,3 +697,21 @@ counts_by_library <- table(scler_pbmc_r$cell_type,
 write_csv(counts_by_timepoint, paste0(project_path, "data/cell_count_csvs/counts_by_timepoint.csv"))
 write_csv(counts_by_library, paste0(project_path, "data/cell_count_csvs/counts_by_library.csv"))
 ```
+
+We also check to see if the T/B biphenotypic cell population is expanded in the SSc patients vs. the healthy controls
+
+```{r}
+# Get T/B cells only
+tb <- subset(scler_pbmc_r, cell_type == "T/B biphenotypic")
+
+# Healthy/SSc composition of T/B cells
+#   healthy       SSc 
+# 0.1078431 0.8921569 
+(tb$health %>% table()) / sum((tb$health %>% table()))
+
+# Healthy/SSc composition of all cells
+#   healthy       SSc 
+# 0.2153269 0.7846731 
+(scler_pbmc_r$health %>% table()) / sum((scler_pbmc_r$health %>% table()))
+```
+
