@@ -727,3 +727,25 @@ Also take a look at overall cell-type proportions:
 (scler_pbmc_r$cell_type %>% table()) / sum(scler_pbmc_r$cell_type %>% table())
 ```
 
+A reviewer asked us to quantify proportional differences mentioned in the manuscript. We do this below:
+
+```{r}
+# To calculate proportions, we need total counts for each subject
+bas_counts <- scler_pbmc_r@meta.data %>% filter(group == "baseline") %>% pull(subject) %>% table()
+H_counts <- scler_pbmc_r@meta.data %>% filter(group == "healthy") %>% pull(subject) %>% table()
+
+# CD4+ T cells
+# SSc baseline & Healthy Seurat objects:
+cd4_bas <- subset(scler_pbmc_r, cell_type == "CD4+ T cell" & group == "baseline")
+cd4_H <- subset(scler_pbmc_r, cell_type == "CD4+ T cell" & group == "healthy")
+# Get counts
+cd4_bas_counts <- cd4_bas$sample_id %>% table()
+cd4_H_counts <- cd4_H$sample_id %>% table()
+# Get proportions
+cd4_bas_proportions <- cd4_bas_counts / bas_counts
+cd4_H_proportions <- cd4_H_counts / H_counts
+# Test
+wilcox.test(cd4_bas_proportions, cd4_H_proportions)
+
+```
+
