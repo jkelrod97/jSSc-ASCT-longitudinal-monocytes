@@ -1865,7 +1865,9 @@ clus7_prop_plot <- ggplot(aes(y = Proportion, x = Group, fill = Health), data = 
         text = element_text(size = 28),
           axis.text.x = element_text(angle = 45, hjust = 1),
         axis.title.x = element_blank()) +
-  labs(y = str_wrap("Proportion of CD14+ CCL2+ PPARG+ CCL7+ CD109+ monocytes", width = 25))
+  # Wrap narrower than the other cluster 7 plots: the long rotated x-axis labels leave less
+  # vertical room, and at width = 25 the y-axis title was clipped at the top ("CD109-")
+  labs(y = str_wrap("Proportion of CD14+ CCL2+ PPARG+ CCL7+ CD109+ monocytes", width = 20))
 
 # Save as PNG
 ggsave(paste0(project_path, "figures/4_monocyte_longitudinal_analysis/clus7_prop_plot.png"), clus7_prop_plot, width = 7, height = 7)
