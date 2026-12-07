@@ -395,7 +395,36 @@ m_T <- subset(monocytes_r, cell_type == "T-like")
 ((m_B$group %>% table()) / (monocytes_r$group %>% table())) %>% plot()
 ((m_NK$group %>% table()) / (monocytes_r$group %>% table())) %>% plot()
 ((m_T$group %>% table()) / (monocytes_r$group %>% table())) %>% plot()
-
-
 ```
 
+A reviewer asked us to quantify proportional differences mentioned in the manuscript. We do this below for the CD14+/CD16+ ratio:
+
+```{r}
+# Get counts
+# CD14+
+cd14_H_counts <- monocytes_r@meta.data %>% filter(group == "healthy" & cell_type == "CD14+") %>% pull(subject) %>% table()
+cd14_bas_counts <- monocytes_r@meta.data %>% filter(group == "baseline" & cell_type == "CD14+") %>% pull(subject) %>% table()
+cd14_six_counts <- monocytes_r@meta.data %>% filter(group == "six" & cell_type == "CD14+") %>% pull(subject) %>% table()
+cd14_twelve_counts <- monocytes_r@meta.data %>% filter(group == "twelve" & cell_type == "CD14+") %>% pull(subject) %>% table()
+cd14_twen4_counts <- monocytes_r@meta.data %>% filter(group == "twen4" & cell_type == "CD14+") %>% pull(subject) %>% table()
+# CD16+
+CD16_H_counts <- monocytes_r@meta.data %>% filter(group == "healthy" & cell_type == "CD16+") %>% pull(subject) %>% table()
+CD16_bas_counts <- monocytes_r@meta.data %>% filter(group == "baseline" & cell_type == "CD16+") %>% pull(subject) %>% table()
+CD16_six_counts <- monocytes_r@meta.data %>% filter(group == "six" & cell_type == "CD16+") %>% pull(subject) %>% table()
+CD16_twelve_counts <- monocytes_r@meta.data %>% filter(group == "twelve" & cell_type == "CD16+") %>% pull(subject) %>% table()
+CD16_twen4_counts <- monocytes_r@meta.data %>% filter(group == "twen4" & cell_type == "CD16+") %>% pull(subject) %>% table()
+
+# Get ratios
+H_ratio <- cd14_H_counts / CD16_H_counts
+bas_ratio <- cd14_bas_counts / CD16_bas_counts
+six_ratio <- cd14_six_counts / CD16_six_counts
+twelve_ratio <- cd14_twelve_counts / CD16_twelve_counts
+twen4_ratio <- cd14_twen4_counts / CD16_twen4_counts
+
+# Test
+wilcox.test(bas_ratio, H_ratio, conf.int = T)
+wilcox.test(six_ratio, H_ratio, conf.int = T)
+wilcox.test(twelve_ratio, H_ratio, conf.int = T)
+wilcox.test(twen4_ratio, H_ratio, conf.int = T)
+
+```

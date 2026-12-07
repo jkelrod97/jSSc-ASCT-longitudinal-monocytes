@@ -1949,6 +1949,39 @@ clus7_prop_plot_health <- ggplot(aes(y = Proportion, x = Health, fill = Health),
 ggsave(paste0(project_path, "figures/4_monocyte_longitudinal_analysis/clus7_prop_plot_health.png"), clus7_prop_plot_health, width = 7, height = 7)
 ```
 
+Wilcoxon rank-sum test comparing healthy and jSSc baseline proportions:
+
+```{r}
+# To calculate proportions, we need total counts for each subject
+bas_counts <- monocytes_r@meta.data %>% filter(group == "baseline") %>% pull(subject) %>% table()
+H_counts <- monocytes_r@meta.data %>% filter(group == "healthy") %>% pull(subject) %>% table()
+
+# Cluster 7 monocytes
+# Get counts
+clus7_bas_counts <- monocytes_r@meta.data %>% filter(group == "baseline" & seurat_clusters == 7) %>% pull(subject) %>% table()
+clus7_H_counts <- monocytes_r@meta.data %>% filter(group == "healthy" & seurat_clusters == 7) %>% pull(subject) %>% table()
+# Get proportions
+clus7_bas_proportions <- clus7_bas_counts / bas_counts
+clus7_H_proportions <- clus7_H_counts / H_counts
+# Does not support the claim that this population is expanded in healthy vs. baseline
+wilcox.test(clus7_bas_proportions, clus7_H_proportions, conf.int = T)
+```
+
+Wilcoxon signed rank test comparing jSSc cluster 7 24 months vs. baseline:
+
+```{r}
+# 24 months vs. baseline
+twen4_counts <- monocytes_r@meta.data %>% filter(group == "twen4") %>% pull(subject) %>% table()
+clus7_twen4_proportions <- table(factor(monocytes_r@meta.data %>% filter(group == "twen4" & seurat_clusters == 7) %>% pull(subject) %>% as.character(), levels = names(twen4_counts))) / twen4_counts
+
+# Wilcoxon signed-rank test (paired)
+wilcox.test(clus7_twen4_proportions, clus7_bas_proportions,
+            paired = TRUE,
+            alternative = "two.sided",  
+            conf.int = TRUE)
+```
+
+
 We want to investigate the amount of overlap between each of the decreasing gene sets to aid our interpretation.
 
 ```{r}

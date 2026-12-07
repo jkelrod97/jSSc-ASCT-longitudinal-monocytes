@@ -735,17 +735,13 @@ bas_counts <- scler_pbmc_r@meta.data %>% filter(group == "baseline") %>% pull(su
 H_counts <- scler_pbmc_r@meta.data %>% filter(group == "healthy") %>% pull(subject) %>% table()
 
 # CD4+ T cells
-# SSc baseline & Healthy Seurat objects:
-cd4_bas <- subset(scler_pbmc_r, cell_type == "CD4+ T cell" & group == "baseline")
-cd4_H <- subset(scler_pbmc_r, cell_type == "CD4+ T cell" & group == "healthy")
 # Get counts
-cd4_bas_counts <- cd4_bas$sample_id %>% table()
-cd4_H_counts <- cd4_H$sample_id %>% table()
+cd4_bas_counts <- scler_pbmc_r@meta.data %>% filter(group == "baseline" & cell_type == "CD4+ T cell") %>% pull(subject) %>% table()
+cd4_H_counts <- scler_pbmc_r@meta.data %>% filter(group == "healthy" & cell_type == "CD4+ T cell") %>% pull(subject) %>% table()
 # Get proportions
 cd4_bas_proportions <- cd4_bas_counts / bas_counts
 cd4_H_proportions <- cd4_H_counts / H_counts
 # Test
-wilcox.test(cd4_bas_proportions, cd4_H_proportions)
-
+wilcox.test(cd4_bas_proportions, cd4_H_proportions, conf.int = T)
 ```
 
