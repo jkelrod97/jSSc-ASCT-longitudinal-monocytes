@@ -1963,7 +1963,7 @@ clus7_H_counts <- monocytes_r@meta.data %>% filter(group == "healthy" & seurat_c
 # Get proportions
 clus7_bas_proportions <- clus7_bas_counts / bas_counts
 clus7_H_proportions <- clus7_H_counts / H_counts
-# Does not support the claim that this population is expanded in healthy vs. baseline
+# Does not support the claim that this population is expanded in baseline vs. healthy
 wilcox.test(clus7_bas_proportions, clus7_H_proportions, conf.int = T)
 ```
 
