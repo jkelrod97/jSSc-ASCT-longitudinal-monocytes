@@ -733,6 +733,7 @@ A reviewer asked us to quantify proportional differences mentioned in the manusc
 # To calculate proportions, we need total counts for each subject
 bas_counts <- scler_pbmc_r@meta.data %>% filter(group == "baseline") %>% pull(subject) %>% table()
 H_counts <- scler_pbmc_r@meta.data %>% filter(group == "healthy") %>% pull(subject) %>% table()
+jSSc_counts <- scler_pbmc_r@meta.data %>% filter(health == "SSc") %>% pull(subject) %>% table()
 
 # CD4+ T cells
 # Get counts
@@ -743,5 +744,15 @@ cd4_bas_proportions <- cd4_bas_counts / bas_counts
 cd4_H_proportions <- cd4_H_counts / H_counts
 # Test
 wilcox.test(cd4_bas_proportions, cd4_H_proportions, conf.int = T)
+
+# T/B biphenotypic cells
+# Get counts
+tb_jSSc_counts <- scler_pbmc_r@meta.data %>% filter(health == "SSc" & cell_type == "T/B biphenotypic") %>% pull(subject) %>% table()
+tb_H_counts <- scler_pbmc_r@meta.data %>% filter(group == "healthy" & cell_type == "T/B biphenotypic") %>% pull(subject) %>% table()
+# Get proportions
+tb_jSSc_proportions <- tb_jSSc_counts / jSSc_counts
+tb_H_proportions <- tb_H_counts / H_counts
+# Test
+wilcox.test(tb_jSSc_proportions, tb_H_proportions, conf.int = T)
 ```
 
