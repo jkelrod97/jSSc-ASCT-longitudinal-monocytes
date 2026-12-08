@@ -58,21 +58,7 @@ wb_add_table <- function(wb, sheet, x, start_row = 1, start_col = 1, bold_first_
 }
 ```
 
-1. Figure 2F
-
-```{r}
-dat <- readRDS(paste0(project_path, "data/supporting_data_values/2F.RDS"))
-
-# Set sheet name
-sheet_name <- paste0("Fig. 2F")
-
-# Add to workbook
-wb <- wb %>%
-  wb_add_worksheet(sheet_name) %>%
-  wb_add_table(sheet = sheet_name, x = dat)
-```
-
-2. Figure 3A
+1. Figure 3A
 
 ```{r}
 dat <- readRDS(paste0(project_path, "data/supporting_data_values/3A.RDS"))
@@ -86,7 +72,7 @@ wb <- wb %>%
   wb_add_table(sheet = sheet_name, x = dat)
 ```
 
-3. Figure 3B
+2. Figure 3B
 
 ```{r}
 dat <- readRDS(paste0(project_path, "data/supporting_data_values/3B.RDS"))
@@ -103,7 +89,7 @@ wb <- wb %>%
   wb_add_table(sheet = sheet_name, x = dat)
 ```
 
-4. Supplemental figure 3A
+3. Supplemental figure 3A
 
 ```{r}
 dat <- readRDS(paste0(project_path, "data/supporting_data_values/Supp3A.RDS"))
@@ -117,7 +103,7 @@ wb <- wb %>%
   wb_add_table(sheet = sheet_name, x = dat)
 ```
 
-5. Supplemental figure 3B
+4. Supplemental figure 3B
 
 ```{r}
 dat <- readRDS(paste0(project_path, "data/supporting_data_values/Supp3B.RDS"))
@@ -131,7 +117,7 @@ wb <- wb %>%
   wb_add_table(sheet = sheet_name, x = dat)
 ```
 
-6. Supplemental figure 3C
+5. Supplemental figure 3C
 
 ```{r}
 dat <- readRDS(paste0(project_path, "data/supporting_data_values/Supp3C.RDS"))
@@ -145,7 +131,7 @@ wb <- wb %>%
   wb_add_table(sheet = sheet_name, x = dat)
 ```
 
-7. Supplemental figure 4
+6. Supplemental figure 4
 
 ```{r}
 dat <- readRDS(paste0(project_path, "data/supporting_data_values/Supp4.RDS"))
@@ -162,7 +148,7 @@ wb <- wb %>%
   wb_add_table(sheet = sheet_name, x = dat)
 ```
 
-8. Supplemental figure 5
+7. Supplemental figure 5
 
 ```{r}
 dat <- readRDS(paste0(project_path, "data/supporting_data_values/Supp5.RDS"))

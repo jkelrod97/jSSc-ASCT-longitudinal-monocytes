@@ -562,10 +562,104 @@ wb <- wb %>%
                start_row = lower_data_row,  start_col = right_col)
 ```
 
-7. Longitudinal DEGs in SSc monocytes
+7. jSSc baseline vs. healthy DEGs in monocytes
 
 ```{r}
 results_dir <- paste0(project_path, "data/DEG_pathway_CSVs/")
+SSc_v_h_down_res <- read.csv(paste0(results_dir, "SSc_baseline_v_h_down_DEGs.csv"))
+# Adjust names + select desired variables
+SSc_v_h_down_res <- SSc_v_h_down_res %>% select(
+  "Gene" = "name",
+  "P-value" = "pval",
+  "Adjusted p-value" = "adj_pval",
+  "Log-fold change" = "lfc"
+)
+SSc_v_h_up_res <- read.csv(paste0(results_dir, "SSc_baseline_v_h_up_DEGs.csv"))
+# Adjust names + select desired variables
+SSc_v_h_up_res <- SSc_v_h_up_res %>% select(
+  "Gene" = "name",
+  "P-value" = "pval",
+  "Adjusted p-value" = "adj_pval",
+  "Log-fold change" = "lfc"
+)
+
+# Set caption
+caption <- "Genes differentially expressed in jSSc monocytes at baseline compared to healthy control monocytes (p-value < 0.05 and absolute log-fold change > 0.5), identified by a pseudobulk model with an indicator for jSSc vs. healthy and sorted by p-value."
+
+# Get sheet #
+sheet_num <- length(wb$sheet_names) + 1
+# Save table # so later captions can refer to it
+SSc_v_h_deg_table_num <- sheet_num
+# Generate sheet name
+sheet_name <- paste0("Table ", sheet_num, "꞉ jSSc v. healthy DEGs")
+
+# Column positions
+left_col  <- 1
+right_col <- ncol(SSc_v_h_down_res) + 2   # gap of 1 column between left/right tables
+
+# Row positions
+caption_row <- 1
+label_row   <- caption_row + 2    # +1 caption, +1 blank row
+data_row    <- label_row + 1
+
+# Add to workbook
+wb <- wb %>%
+  wb_add_worksheet(sheet_name) %>%
+  wb_add_title(sheet = sheet_name, x = paste0("Supplemental Table ", sheet_num, ": ", caption),
+               start_row = caption_row, start_col = left_col) %>%
+  # Left
+  wb_add_title(sheet = sheet_name, x = "Downregulated DEGs in jSSc monocytes at baseline vs. healthy controls",
+               start_row = label_row, start_col = left_col) %>%
+  wb_add_table(sheet = sheet_name, x = SSc_v_h_down_res,
+               start_row = data_row,  start_col = left_col, bold_first_col = FALSE) %>%
+  # Right
+  wb_add_title(sheet = sheet_name, x = "Upregulated DEGs in jSSc monocytes at baseline vs. healthy controls",
+               start_row = label_row, start_col = right_col) %>%
+  wb_add_table(sheet = sheet_name, x = SSc_v_h_up_res,
+               start_row = data_row,  start_col = right_col, bold_first_col = FALSE)
+```
+
+8. jSSc baseline vs. healthy pathways in monocytes
+
+```{r}
+SSc_v_h_up_pathways <- read.csv(paste0(results_dir, "gsea_SSc_baseline_v_h_pathways.csv"))
+# Only include pvalue < 0.05 (pathways cited in the text are between 0.01 and 0.05) and rename variables
+SSc_v_h_up_pathways <- SSc_v_h_up_pathways %>%
+  filter(pvalue < 0.05) %>%
+  select("Pathway ID" = "ID",
+         "Fold enrichment" = "FoldEnrichment",
+         "P-value" = "pvalue",
+         "Adjusted p-value" = "p.adjust",
+         "Genes" = "geneID",
+         "Number of genes" = "Count")
+
+# Set caption
+caption <- paste0("Pathways enriched in jSSc monocytes at baseline compared to healthy controls, identified by performing GSEA on the upregulated genes in Supplemental Table ", SSc_v_h_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
+
+# Get sheet #
+sheet_num <- length(wb$sheet_names) + 1
+# Generate sheet name
+sheet_name <- paste0("Table ", sheet_num, "꞉ jSSc v. healthy GSEA")
+
+# Row positions
+caption_row <- 1
+label_row   <- caption_row + 2    # +1 caption, +1 blank row
+data_row    <- label_row + 1
+
+# Add to workbook
+wb <- wb %>%
+  wb_add_worksheet(sheet_name) %>%
+  wb_add_title(sheet = sheet_name, x = paste0("Supplemental Table ", sheet_num, ": ", caption),
+               start_row = caption_row) %>%
+  wb_add_title(sheet = sheet_name, x = "Pathways enriched among upregulated DEGs in jSSc monocytes at baseline vs. healthy controls",
+               start_row = label_row) %>%
+  wb_add_table(sheet = sheet_name, x = SSc_v_h_up_pathways,
+               start_row = data_row, bold_first_col = FALSE)
+```
+
+9. Longitudinal DEGs in SSc monocytes
+
+```{r}
 down_res <- read.csv(paste0(results_dir, "down_DEGs.csv"))
 # Adjust names + select desired variables
 down_res <- down_res %>% select(
@@ -590,6 +684,8 @@ caption <- "Genes with significant longitudinal expression changes in jSSc monoc
 
 # Get sheet #
 sheet_num <- length(wb$sheet_names) + 1
+# Save table # so later captions can refer to it
+long_deg_table_num <- sheet_num
 # Generate sheet name
 sheet_name <- paste0("Table ", sheet_num, "꞉ long. monocyte DEGs")
 
@@ -619,7 +715,119 @@ wb <- wb %>%
                start_row = data_row,  start_col = right_col, bold_first_col = FALSE)
 ```
 
-8. Longitudinal pathways in SSc monocytes 
+10. Longitudinal DEGs in SSc CD14+ monocytes
+
+```{r}
+down_res_CD14 <- read.csv(paste0(results_dir, "down_DEGs_CD14.csv"))
+# Adjust names + select desired variables
+down_res_CD14 <- down_res_CD14 %>% select(
+  "Gene" = "name",
+  "P-value" = "pval",
+  "Adjusted p-value" = "adj_pval",
+  "Log-fold change" = "lfc"
+)
+up_res_CD14 <- read.csv(paste0(results_dir, "up_DEGs_CD14.csv"))
+# Adjust names + select desired variables
+up_res_CD14 <- up_res_CD14 %>% select(
+  "Gene" = "name",
+  "P-value" = "pval",
+  "Adjusted p-value" = "adj_pval",
+  "Log-fold change" = "lfc"
+)
+
+# Set caption
+caption <- "Genes with significant longitudinal expression changes in jSSc CD14+ monocytes over time since ASCT (p-value < 0.05), identified by the model described in Methods and sorted by p-value."
+
+# Get sheet #
+sheet_num <- length(wb$sheet_names) + 1
+# Save table # so later captions can refer to it
+CD14_long_deg_table_num <- sheet_num
+# Generate sheet name
+sheet_name <- paste0("Table ", sheet_num, "꞉ CD14 long. mon. DEGs")
+
+# Column positions
+left_col  <- 1
+right_col <- ncol(down_res_CD14) + 2   # gap of 1 column between left/right tables
+
+# Row positions
+caption_row <- 1
+label_row   <- caption_row + 2    # +1 caption, +1 blank row
+data_row    <- label_row + 1
+
+# Add to workbook
+wb <- wb %>%
+  wb_add_worksheet(sheet_name) %>%
+  wb_add_title(sheet = sheet_name, x = paste0("Supplemental Table ", sheet_num, ": ", caption),
+               start_row = caption_row, start_col = left_col) %>%
+  # Left
+  wb_add_title(sheet = sheet_name, x = "Decreasing DEGs over time since ASCT in jSSc CD14+ monocytes",
+               start_row = label_row, start_col = left_col) %>%
+  wb_add_table(sheet = sheet_name, x = down_res_CD14,
+               start_row = data_row,  start_col = left_col, bold_first_col = FALSE) %>%
+  # Right
+  wb_add_title(sheet = sheet_name, x = "Increasing DEGs over time since ASCT in jSSc CD14+ monocytes",
+               start_row = label_row, start_col = right_col) %>%
+  wb_add_table(sheet = sheet_name, x = up_res_CD14,
+               start_row = data_row,  start_col = right_col, bold_first_col = FALSE)
+```
+
+11. Longitudinal DEGs in SSc CD16+ monocytes
+
+```{r}
+down_res_CD16 <- read.csv(paste0(results_dir, "down_DEGs_CD16.csv"))
+# Adjust names + select desired variables
+down_res_CD16 <- down_res_CD16 %>% select(
+  "Gene" = "name",
+  "P-value" = "pval",
+  "Adjusted p-value" = "adj_pval",
+  "Log-fold change" = "lfc"
+)
+up_res_CD16 <- read.csv(paste0(results_dir, "up_DEGs_CD16.csv"))
+# Adjust names + select desired variables
+up_res_CD16 <- up_res_CD16 %>% select(
+  "Gene" = "name",
+  "P-value" = "pval",
+  "Adjusted p-value" = "adj_pval",
+  "Log-fold change" = "lfc"
+)
+
+# Set caption
+caption <- "Genes with significant longitudinal expression changes in jSSc CD16+ monocytes over time since ASCT (p-value < 0.05), identified by the model described in Methods and sorted by p-value."
+
+# Get sheet #
+sheet_num <- length(wb$sheet_names) + 1
+# Save table # so later captions can refer to it
+CD16_long_deg_table_num <- sheet_num
+# Generate sheet name
+sheet_name <- paste0("Table ", sheet_num, "꞉ CD16 long. mon. DEGs")
+
+# Column positions
+left_col  <- 1
+right_col <- ncol(down_res_CD16) + 2   # gap of 1 column between left/right tables
+
+# Row positions
+caption_row <- 1
+label_row   <- caption_row + 2    # +1 caption, +1 blank row
+data_row    <- label_row + 1
+
+# Add to workbook
+wb <- wb %>%
+  wb_add_worksheet(sheet_name) %>%
+  wb_add_title(sheet = sheet_name, x = paste0("Supplemental Table ", sheet_num, ": ", caption),
+               start_row = caption_row, start_col = left_col) %>%
+  # Left
+  wb_add_title(sheet = sheet_name, x = "Decreasing DEGs over time since ASCT in jSSc CD16+ monocytes",
+               start_row = label_row, start_col = left_col) %>%
+  wb_add_table(sheet = sheet_name, x = down_res_CD16,
+               start_row = data_row,  start_col = left_col, bold_first_col = FALSE) %>%
+  # Right
+  wb_add_title(sheet = sheet_name, x = "Increasing DEGs over time since ASCT in jSSc CD16+ monocytes",
+               start_row = label_row, start_col = right_col) %>%
+  wb_add_table(sheet = sheet_name, x = up_res_CD16,
+               start_row = data_row,  start_col = right_col, bold_first_col = FALSE)
+```
+
+12. Longitudinal pathways in SSc monocytes 
 
 ```{r}
 down_pathways <- read.csv(paste0(results_dir, "down_GSEA.csv"))
@@ -644,7 +852,7 @@ up_pathways <- up_pathways %>%
          "Number of genes" = "Count")
 
 # Set caption
-caption <- "Pathways with significant changes in activity in jSSc monocytes over time since ASCT, identified by performing GSEA on the genes in Supplementary Table 7 and sorted by p-value."
+caption <- paste0("Pathways with significant changes in activity in jSSc monocytes over time since ASCT, identified by performing GSEA on the genes in Supplemental Table ", long_deg_table_num, " and sorted by p-value.")
 
 # Get sheet #
 sheet_num <- length(wb$sheet_names) + 1
@@ -677,115 +885,7 @@ wb <- wb %>%
                start_row = data_row,  start_col = right_col, bold_first_col = FALSE)
 ```
 
-9. Longitudinal DEGs in SSc CD14+ monocytes
-
-```{r}
-down_res_CD14 <- read.csv(paste0(results_dir, "down_DEGs_CD14.csv"))
-# Adjust names + select desired variables
-down_res_CD14 <- down_res_CD14 %>% select(
-  "Gene" = "name",
-  "P-value" = "pval",
-  "Adjusted p-value" = "adj_pval",
-  "Log-fold change" = "lfc"
-)
-up_res_CD14 <- read.csv(paste0(results_dir, "up_DEGs_CD14.csv"))
-# Adjust names + select desired variables
-up_res_CD14 <- up_res_CD14 %>% select(
-  "Gene" = "name",
-  "P-value" = "pval",
-  "Adjusted p-value" = "adj_pval",
-  "Log-fold change" = "lfc"
-)
-
-# Set caption
-caption <- "Genes with significant longitudinal expression changes in jSSc CD14+ monocytes over time since ASCT (p-value < 0.05), identified by the model described in Methods and sorted by p-value."
-
-# Get sheet #
-sheet_num <- length(wb$sheet_names) + 1
-# Generate sheet name
-sheet_name <- paste0("Table ", sheet_num, "꞉ CD14 long. mon. DEGs")
-
-# Column positions
-left_col  <- 1
-right_col <- ncol(down_res_CD14) + 2   # gap of 1 column between left/right tables
-
-# Row positions
-caption_row <- 1
-label_row   <- caption_row + 2    # +1 caption, +1 blank row
-data_row    <- label_row + 1
-
-# Add to workbook
-wb <- wb %>%
-  wb_add_worksheet(sheet_name) %>%
-  wb_add_title(sheet = sheet_name, x = paste0("Supplemental Table ", sheet_num, ": ", caption),
-               start_row = caption_row, start_col = left_col) %>%
-  # Left
-  wb_add_title(sheet = sheet_name, x = "Decreasing DEGs over time since ASCT in jSSc CD14+ monocytes",
-               start_row = label_row, start_col = left_col) %>%
-  wb_add_table(sheet = sheet_name, x = down_res_CD14,
-               start_row = data_row,  start_col = left_col, bold_first_col = FALSE) %>%
-  # Right
-  wb_add_title(sheet = sheet_name, x = "Increasing DEGs over time since ASCT in jSSc CD14+ monocytes",
-               start_row = label_row, start_col = right_col) %>%
-  wb_add_table(sheet = sheet_name, x = up_res_CD14,
-               start_row = data_row,  start_col = right_col, bold_first_col = FALSE)
-```
-
-10. Longitudinal DEGs in SSc CD16+ monocytes
-
-```{r}
-down_res_CD16 <- read.csv(paste0(results_dir, "down_DEGs_CD16.csv"))
-# Adjust names + select desired variables
-down_res_CD16 <- down_res_CD16 %>% select(
-  "Gene" = "name",
-  "P-value" = "pval",
-  "Adjusted p-value" = "adj_pval",
-  "Log-fold change" = "lfc"
-)
-up_res_CD16 <- read.csv(paste0(results_dir, "up_DEGs_CD16.csv"))
-# Adjust names + select desired variables
-up_res_CD16 <- up_res_CD16 %>% select(
-  "Gene" = "name",
-  "P-value" = "pval",
-  "Adjusted p-value" = "adj_pval",
-  "Log-fold change" = "lfc"
-)
-
-# Set caption
-caption <- "Genes with significant longitudinal expression changes in jSSc CD16+ monocytes over time since ASCT (p-value < 0.05), identified by the model described in Methods and sorted by p-value."
-
-# Get sheet #
-sheet_num <- length(wb$sheet_names) + 1
-# Generate sheet name
-sheet_name <- paste0("Table ", sheet_num, "꞉ CD16 long. mon. DEGs")
-
-# Column positions
-left_col  <- 1
-right_col <- ncol(down_res_CD16) + 2   # gap of 1 column between left/right tables
-
-# Row positions
-caption_row <- 1
-label_row   <- caption_row + 2    # +1 caption, +1 blank row
-data_row    <- label_row + 1
-
-# Add to workbook
-wb <- wb %>%
-  wb_add_worksheet(sheet_name) %>%
-  wb_add_title(sheet = sheet_name, x = paste0("Supplemental Table ", sheet_num, ": ", caption),
-               start_row = caption_row, start_col = left_col) %>%
-  # Left
-  wb_add_title(sheet = sheet_name, x = "Decreasing DEGs over time since ASCT in jSSc CD16+ monocytes",
-               start_row = label_row, start_col = left_col) %>%
-  wb_add_table(sheet = sheet_name, x = down_res_CD16,
-               start_row = data_row,  start_col = left_col, bold_first_col = FALSE) %>%
-  # Right
-  wb_add_title(sheet = sheet_name, x = "Increasing DEGs over time since ASCT in jSSc CD16+ monocytes",
-               start_row = label_row, start_col = right_col) %>%
-  wb_add_table(sheet = sheet_name, x = up_res_CD16,
-               start_row = data_row,  start_col = right_col, bold_first_col = FALSE)
-```
-
-11. Longitudinal pathways in SSc CD14+ monocytes 
+13. Longitudinal pathways in SSc CD14+ monocytes 
 
 ```{r}
 down_pathways_CD14 <- read.csv(paste0(results_dir, "down_GSEA_CD14.csv"))
@@ -810,7 +910,7 @@ up_pathways_CD14 <- up_pathways_CD14 %>%
          "Number of genes" = "Count")
 
 # Set caption
-caption <- "Pathways with significant changes in activity in jSSc CD14+ monocytes over time since ASCT, identified by performing GSEA on the genes in Supplementary Table 9 and sorted by p-value."
+caption <- paste0("Pathways with significant changes in activity in jSSc CD14+ monocytes over time since ASCT, identified by performing GSEA on the genes in Supplemental Table ", CD14_long_deg_table_num, " and sorted by p-value.")
 
 # Get sheet #
 sheet_num <- length(wb$sheet_names) + 1
@@ -843,7 +943,7 @@ wb <- wb %>%
                start_row = data_row,  start_col = right_col, bold_first_col = FALSE)
 ```
 
-12. Longitudinal pathways in SSc CD16+ monocytes 
+14. Longitudinal pathways in SSc CD16+ monocytes 
 
 ```{r}
 down_pathways_CD16 <- read.csv(paste0(results_dir, "down_GSEA_CD16.csv"))
@@ -868,7 +968,7 @@ up_pathways_CD16 <- up_pathways_CD16 %>%
          "Number of genes" = "Count")
 
 # Set caption
-caption <- "Pathways with significant changes in activity in jSSc CD16+ monocytes over time since ASCT, identified by performing GSEA on the genes in Supplementary Table 10 and sorted by p-value."
+caption <- paste0("Pathways with significant changes in activity in jSSc CD16+ monocytes over time since ASCT, identified by performing GSEA on the genes in Supplemental Table ", CD16_long_deg_table_num, " and sorted by p-value.")
 
 # Get sheet #
 sheet_num <- length(wb$sheet_names) + 1
@@ -901,7 +1001,7 @@ wb <- wb %>%
                start_row = data_row,  start_col = right_col, bold_first_col = FALSE)
 ```
 
-13. Now we add the top 50 DEGs for each monocyte sub-cluster, as well as the markers we use to label each sub-cluster. 
+15. Now we add the top 50 DEGs for each monocyte sub-cluster, as well as the markers we use to label each sub-cluster. 
 
 ```{r}
 # Set path
@@ -969,6 +1069,118 @@ wb <- wb %>%
   wb_add_worksheet(sheet_name) %>%
   wb_add_title(sheet = sheet_name, x = paste0("Supplemental Table ", sheet_num, ": ", caption), start_row = caption_row) %>%
   wb_add_table(sheet = sheet_name, x = deg_df, start_row = data_row)
+```
+
+16. jSSc baseline vs. healthy DEGs within monocyte cluster 7
+
+```{r}
+clus7_degs <- read.csv(paste0(results_dir, "baseline_v_h_clus7.csv"))
+# Split by group + adjust names + select desired variables
+clus7_jSSc_degs <- clus7_degs %>% filter(group == "baseline") %>% select(
+  "Gene" = "gene",
+  "P-value" = "p_val",
+  "Adjusted p-value" = "p_val_adj",
+  "Log2 fold change" = "avg_log2FC"
+)
+clus7_healthy_degs <- clus7_degs %>% filter(group == "healthy") %>% select(
+  "Gene" = "gene",
+  "P-value" = "p_val",
+  "Adjusted p-value" = "p_val_adj",
+  "Log2 fold change" = "avg_log2FC"
+)
+
+# Set caption
+caption <- "Genes upregulated in jSSc cells at baseline relative to healthy control cells (left) and in healthy control cells relative to jSSc cells at baseline (right) within the CCL2+ PPARG+ CCL7+ CD109+ CD14+ monocyte sub-cluster (cluster 7), identified with Seurat's FindAllMarkers() function (Wilcoxon rank-sum test; p-value < 0.01 and log2 fold change > 0.1) and sorted by p-value."
+
+# Get sheet #
+sheet_num <- length(wb$sheet_names) + 1
+# Save table # so later captions can refer to it
+clus7_deg_table_num <- sheet_num
+# Generate sheet name
+sheet_name <- paste0("Table ", sheet_num, "꞉ Cluster 7 DEGs")
+
+# Column positions
+left_col  <- 1
+right_col <- ncol(clus7_jSSc_degs) + 2   # gap of 1 column between left/right tables
+
+# Row positions
+caption_row <- 1
+label_row   <- caption_row + 2    # +1 caption, +1 blank row
+data_row    <- label_row + 1
+
+# Add to workbook
+wb <- wb %>%
+  wb_add_worksheet(sheet_name) %>%
+  wb_add_title(sheet = sheet_name, x = paste0("Supplemental Table ", sheet_num, ": ", caption),
+               start_row = caption_row, start_col = left_col) %>%
+  # Left
+  wb_add_title(sheet = sheet_name, x = "Genes upregulated in jSSc cells at baseline (cluster 7)",
+               start_row = label_row, start_col = left_col) %>%
+  wb_add_table(sheet = sheet_name, x = clus7_jSSc_degs,
+               start_row = data_row,  start_col = left_col, bold_first_col = FALSE) %>%
+  # Right
+  wb_add_title(sheet = sheet_name, x = "Genes upregulated in healthy control cells (cluster 7)",
+               start_row = label_row, start_col = right_col) %>%
+  wb_add_table(sheet = sheet_name, x = clus7_healthy_degs,
+               start_row = data_row,  start_col = right_col, bold_first_col = FALSE)
+```
+
+17. jSSc baseline vs. healthy pathways within monocyte cluster 7
+
+```{r}
+clus7_jSSc_pathways <- read.csv(paste0(results_dir, "gsea_clus7_jSSc_baseline_v_h_pathways.csv"))
+# Only include pvalue < 0.05 and rename variables
+clus7_jSSc_pathways <- clus7_jSSc_pathways %>%
+  filter(pvalue < 0.05) %>%
+  select("Pathway ID" = "ID",
+         "Fold enrichment" = "FoldEnrichment",
+         "P-value" = "pvalue",
+         "Adjusted p-value" = "p.adjust",
+         "Genes" = "geneID",
+         "Number of genes" = "Count")
+clus7_healthy_pathways <- read.csv(paste0(results_dir, "gsea_clus7_healthy_v_jSSc_baseline_pathways.csv"))
+# Only include pvalue < 0.05 and rename variables
+clus7_healthy_pathways <- clus7_healthy_pathways %>%
+  filter(pvalue < 0.05) %>%
+  select("Pathway ID" = "ID",
+         "Fold enrichment" = "FoldEnrichment",
+         "P-value" = "pvalue",
+         "Adjusted p-value" = "p.adjust",
+         "Genes" = "geneID",
+         "Number of genes" = "Count")
+
+# Set caption
+caption <- paste0("Pathways enriched among genes upregulated in jSSc cells at baseline relative to healthy control cells (left) and in healthy control cells relative to jSSc cells at baseline (right) within the CCL2+ PPARG+ CCL7+ CD109+ CD14+ monocyte sub-cluster (cluster 7), identified by performing GSEA on the genes in Supplemental Table ", clus7_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
+
+# Get sheet #
+sheet_num <- length(wb$sheet_names) + 1
+# Generate sheet name
+sheet_name <- paste0("Table ", sheet_num, "꞉ Cluster 7 GSEA")
+
+# Column positions
+left_col  <- 1
+right_col <- ncol(clus7_jSSc_pathways) + 2   # gap of 1 column between left/right tables
+
+# Row positions
+caption_row <- 1
+label_row   <- caption_row + 2    # +1 caption, +1 blank row
+data_row    <- label_row + 1
+
+# Add to workbook
+wb <- wb %>%
+  wb_add_worksheet(sheet_name) %>%
+  wb_add_title(sheet = sheet_name, x = paste0("Supplemental Table ", sheet_num, ": ", caption),
+               start_row = caption_row, start_col = left_col) %>%
+  # Left
+  wb_add_title(sheet = sheet_name, x = "Pathways enriched among genes upregulated in jSSc cells at baseline (cluster 7)",
+               start_row = label_row, start_col = left_col) %>%
+  wb_add_table(sheet = sheet_name, x = clus7_jSSc_pathways,
+               start_row = data_row,  start_col = left_col, bold_first_col = FALSE) %>%
+  # Right
+  wb_add_title(sheet = sheet_name, x = "Pathways enriched among genes upregulated in healthy control cells (cluster 7)",
+               start_row = label_row, start_col = right_col) %>%
+  wb_add_table(sheet = sheet_name, x = clus7_healthy_pathways,
+               start_row = data_row,  start_col = right_col, bold_first_col = FALSE)
 ```
 
 Save workbook.

@@ -1004,18 +1004,11 @@ SSc_v_h_PB_volc_results <- SSc_v_h_PB_results %>%
 # Put significance levels in proper order
 SSc_v_h_PB_volc_results$`SSc baseline vs. Healthy` <- factor(SSc_v_h_PB_volc_results$`SSc baseline vs. Healthy`, levels = c("Up", "Down", "Not significant"))
 
-# Save as RDS for supporting data values file
-Fig2FDat <- SSc_v_h_PB_volc_results %>% 
-  mutate(highlight = case_when(
-    is.na(delabel) ~ FALSE,
-    .default = TRUE
-  )) %>%
-  select(name,
-         pval,
-         adj_pval,
-         lfc,
-         highlight)
-saveRDS(Fig2FDat, paste0(project_path, "data/supporting_data_values/2F.RDS"))
+# Save all baseline vs. healthy DEGs as CSV (for supplement)
+SSc_v_h_down_res <- SSc_v_h_PB_volc_results %>% filter(`SSc baseline vs. Healthy` == "Down")
+write_csv(SSc_v_h_down_res, paste0(results_dir, "SSc_baseline_v_h_down_DEGs.csv"))
+SSc_v_h_up_res <- SSc_v_h_PB_volc_results %>% filter(`SSc baseline vs. Healthy` == "Up")
+write_csv(SSc_v_h_up_res, paste0(results_dir, "SSc_baseline_v_h_up_DEGs.csv"))
 
 # Volcano plot
 SSc_v_h_volcano <- ggplot(data = SSc_v_h_PB_volc_results, aes(x = lfc, y = -log10(pval), col = `SSc baseline vs. Healthy`, label = delabel)) +
@@ -1835,6 +1828,10 @@ c("GOBP_WOUND_HEALING",
 # Have a look
 gsea_clus7_jSSc_bas@result %>% filter(ID %in% clus7_overlap_pathways) %>% select( FoldEnrichment, pvalue)
 gsea_clus7_healthy@result %>% filter(ID %in% clus7_overlap_pathways) %>% select( FoldEnrichment, pvalue)
+
+# Save as CSV (for supplement)
+write_csv(gsea_clus7_jSSc_bas@result, paste0(results_dir, "gsea_clus7_jSSc_baseline_v_h_pathways.csv"))
+write_csv(gsea_clus7_healthy@result, paste0(results_dir, "gsea_clus7_healthy_v_jSSc_baseline_pathways.csv"))
 
 ```
 
