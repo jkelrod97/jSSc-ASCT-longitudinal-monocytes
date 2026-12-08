@@ -1823,6 +1823,19 @@ gsea_clus7_healthy <- enricher(
 
 # View results
 gsea_clus7_healthy@result %>% pull(ID) %>% head(30)
+
+# Some overlapping pathways of interest
+clus7_overlap_pathways <- 
+c("GOBP_WOUND_HEALING", 
+"HALLMARK_TNFA_SIGNALING_VIA_NFKB", 
+"HALLMARK_INFLAMMATORY_RESPONSE",
+"HALLMARK_APOPTOSIS",
+"GOBP_POSITIVE_REGULATION_OF_CYTOKINE_PRODUCTION")
+
+# Have a look
+gsea_clus7_jSSc_bas@result %>% filter(ID %in% clus7_overlap_pathways) %>% select( FoldEnrichment, pvalue)
+gsea_clus7_healthy@result %>% filter(ID %in% clus7_overlap_pathways) %>% select( FoldEnrichment, pvalue)
+
 ```
 
 
