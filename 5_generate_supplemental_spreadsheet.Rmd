@@ -831,9 +831,9 @@ wb <- wb %>%
 
 ```{r}
 down_pathways <- read.csv(paste0(results_dir, "down_GSEA.csv"))
-# Only include pvalue < 0.01 and rename variables
+# Only include pvalue < 0.05 and rename variables
 down_pathways <- down_pathways %>%
-  filter(pvalue < 0.01) %>%
+  filter(pvalue < 0.05) %>%
   select("Pathway ID" = "ID",
          "Fold enrichment" = "FoldEnrichment",
          "P-value" = "pvalue",
@@ -841,9 +841,9 @@ down_pathways <- down_pathways %>%
          "Genes" = "geneID",
          "Number of genes" = "Count")
 up_pathways <- read.csv(paste0(results_dir, "up_GSEA.csv"))
-# Only include pvalue < 0.01 and rename variables
+# Only include pvalue < 0.05 and rename variables
 up_pathways <- up_pathways %>%
-  filter(pvalue < 0.01) %>%
+  filter(pvalue < 0.05) %>%
   select("Pathway ID" = "ID",
          "Fold enrichment" = "FoldEnrichment",
          "P-value" = "pvalue",
@@ -852,7 +852,7 @@ up_pathways <- up_pathways %>%
          "Number of genes" = "Count")
 
 # Set caption
-caption <- paste0("Pathways with significant changes in activity in jSSc monocytes over time since ASCT, identified by performing GSEA on the genes in Supplemental Table ", long_deg_table_num, " and sorted by p-value.")
+caption <- paste0("Pathways with significant changes in activity in jSSc monocytes over time since ASCT, identified by performing GSEA on the genes in Supplemental Table ", long_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
 
 # Get sheet #
 sheet_num <- length(wb$sheet_names) + 1
@@ -889,9 +889,9 @@ wb <- wb %>%
 
 ```{r}
 down_pathways_CD14 <- read.csv(paste0(results_dir, "down_GSEA_CD14.csv"))
-# Only include pvalue < 0.01 and rename variables
+# Only include pvalue < 0.05 and rename variables
 down_pathways_CD14 <- down_pathways_CD14 %>%
-  filter(pvalue < 0.01) %>%
+  filter(pvalue < 0.05) %>%
   select("Pathway ID" = "ID",
          "Fold enrichment" = "FoldEnrichment",
          "P-value" = "pvalue",
@@ -899,9 +899,9 @@ down_pathways_CD14 <- down_pathways_CD14 %>%
          "Genes" = "geneID",
          "Number of genes" = "Count")
 up_pathways_CD14 <- read.csv(paste0(results_dir, "up_GSEA_CD14.csv"))
-# Only include pvalue < 0.01 and rename variables
+# Only include pvalue < 0.05 and rename variables
 up_pathways_CD14 <- up_pathways_CD14 %>%
-  filter(pvalue < 0.01) %>%
+  filter(pvalue < 0.05) %>%
   select("Pathway ID" = "ID",
          "Fold enrichment" = "FoldEnrichment",
          "P-value" = "pvalue",
@@ -910,7 +910,7 @@ up_pathways_CD14 <- up_pathways_CD14 %>%
          "Number of genes" = "Count")
 
 # Set caption
-caption <- paste0("Pathways with significant changes in activity in jSSc CD14+ monocytes over time since ASCT, identified by performing GSEA on the genes in Supplemental Table ", CD14_long_deg_table_num, " and sorted by p-value.")
+caption <- paste0("Pathways with significant changes in activity in jSSc CD14+ monocytes over time since ASCT, identified by performing GSEA on the genes in Supplemental Table ", CD14_long_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
 
 # Get sheet #
 sheet_num <- length(wb$sheet_names) + 1
@@ -947,9 +947,9 @@ wb <- wb %>%
 
 ```{r}
 down_pathways_CD16 <- read.csv(paste0(results_dir, "down_GSEA_CD16.csv"))
-# Only include pvalue < 0.01 and rename variables
+# Only include pvalue < 0.05 and rename variables
 down_pathways_CD16 <- down_pathways_CD16 %>%
-  filter(pvalue < 0.01) %>%
+  filter(pvalue < 0.05) %>%
   select("Pathway ID" = "ID",
          "Fold enrichment" = "FoldEnrichment",
          "P-value" = "pvalue",
@@ -957,9 +957,9 @@ down_pathways_CD16 <- down_pathways_CD16 %>%
          "Genes" = "geneID",
          "Number of genes" = "Count")
 up_pathways_CD16 <- read.csv(paste0(results_dir, "up_GSEA_CD16.csv"))
-# Only include pvalue < 0.01 and rename variables
+# Only include pvalue < 0.05 and rename variables
 up_pathways_CD16 <- up_pathways_CD16 %>%
-  filter(pvalue < 0.01) %>%
+  filter(pvalue < 0.05) %>%
   select("Pathway ID" = "ID",
          "Fold enrichment" = "FoldEnrichment",
          "P-value" = "pvalue",
@@ -968,7 +968,7 @@ up_pathways_CD16 <- up_pathways_CD16 %>%
          "Number of genes" = "Count")
 
 # Set caption
-caption <- paste0("Pathways with significant changes in activity in jSSc CD16+ monocytes over time since ASCT, identified by performing GSEA on the genes in Supplemental Table ", CD16_long_deg_table_num, " and sorted by p-value.")
+caption <- paste0("Pathways with significant changes in activity in jSSc CD16+ monocytes over time since ASCT, identified by performing GSEA on the genes in Supplemental Table ", CD16_long_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
 
 # Get sheet #
 sheet_num <- length(wb$sheet_names) + 1
