@@ -1090,7 +1090,7 @@ clus7_healthy_degs <- clus7_degs %>% filter(group == "healthy") %>% select(
 )
 
 # Set caption
-caption <- "Genes upregulated in jSSc cells at baseline relative to healthy control cells (left) and in healthy control cells relative to jSSc cells at baseline (right) within the CCL2+ PPARG+ CCL7+ CD109+ CD14+ monocyte sub-cluster (cluster 7), identified with Seurat's FindAllMarkers() function (Wilcoxon rank-sum test; p-value < 0.01 and log2 fold change > 0.1) and sorted by p-value."
+caption <- "Genes upregulated in jSSc cells at baseline relative to healthy control cells (left) and in healthy control cells relative to jSSc cells at baseline (right) within the CD14+ CCL2+ PPARG+ CCL7+ CD109+ monocyte sub-cluster (cluster 7), identified with Seurat's FindAllMarkers() function (Wilcoxon rank-sum test; p-value < 0.01 and log2 fold change > 0.1) and sorted by p-value."
 
 # Get sheet #
 sheet_num <- length(wb$sheet_names) + 1
@@ -1150,7 +1150,7 @@ clus7_healthy_pathways <- clus7_healthy_pathways %>%
          "Number of genes" = "Count")
 
 # Set caption
-caption <- paste0("Pathways enriched among genes upregulated in jSSc cells at baseline relative to healthy control cells (left) and in healthy control cells relative to jSSc cells at baseline (right) within the CCL2+ PPARG+ CCL7+ CD109+ CD14+ monocyte sub-cluster (cluster 7), identified by performing GSEA on the genes in Supplemental Table ", clus7_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
+caption <- paste0("Pathways enriched among genes upregulated in jSSc cells at baseline relative to healthy control cells (left) and in healthy control cells relative to jSSc cells at baseline (right) within the CD14+ CCL2+ PPARG+ CCL7+ CD109+ monocyte sub-cluster (cluster 7), identified by performing GSEA on the genes in Supplemental Table ", clus7_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
 
 # Get sheet #
 sheet_num <- length(wb$sheet_names) + 1
