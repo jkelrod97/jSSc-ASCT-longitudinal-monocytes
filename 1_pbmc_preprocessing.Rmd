@@ -699,7 +699,7 @@ We only consider expression in patients, as we do not include healthy controls i
 # # Make sure every column parsed to a known timepoint (otherwise no genes would be kept)
 # stopifnot(all(agg_timepoint %in% c("baseline", "six", "twelve", "twen4")))
 # 
-# # Get a list of genes with CPM >= 3 in at least two patients at at least one time point
+# # Get a list of genes with a pseudobulked raw count >= 3 in at least two patients at at least one time point
 # # (each patient has one sample per time point, so columns within a time point are distinct patients).
 # baseline_keep <- (pb_patient[, which(agg_timepoint == "baseline")] >= 3) %>% as.matrix() %>% rowSums() >= 2
 # six_keep <- (pb_patient[, which(agg_timepoint == "six")] >= 3) %>% as.matrix() %>% rowSums() >= 2
