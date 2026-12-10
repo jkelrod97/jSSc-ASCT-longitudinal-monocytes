@@ -428,3 +428,33 @@ wilcox.test(twelve_ratio, H_ratio, conf.int = T)
 wilcox.test(twen4_ratio, H_ratio, conf.int = T)
 
 ```
+
+We also compare the proportions of the T-like, B-like, and NK-like monocyte subpopulations in jSSc patients and healthy controls. As for the T/B biphenotypic cells in notebook 2, we use per-subject proportions (all time points combined for jSSc patients), so each subject contributes one value. With 3 jSSc patients and 4 healthy controls, the smallest P value a two-sided exact Wilcoxon rank-sum test can give is 2/choose(7, 3) = 0.0571.
+
+```{r}
+# Convert subject to a factor so that subjects with zero cells of a subtype are kept (with a count of 0)
+mono_meta <- monocytes_r@meta.data %>% mutate(subject = factor(as.character(subject)))
+jSSc_subjects <- mono_meta %>% filter(health == "SSc") %>% pull(subject) %>% unique() %>% as.character()
+H_subjects <- mono_meta %>% filter(health == "healthy") %>% pull(subject) %>% unique() %>% as.character()
+
+# Total monocytes per subject
+mono_counts <- table(mono_meta$subject)
+
+for (subtype in c("T-like", "B-like", "NK-like")) {
+  # Count and proportion of each subject's monocytes in this subtype
+  subtype_counts <- mono_meta %>% filter(cell_type == subtype) %>% pull(subject) %>% table()
+  subtype_proportions <- subtype_counts / mono_counts
+  print(subtype)
+  print(round(100 * subtype_proportions, 2))
+  # Test
+  print(wilcox.test(as.numeric(subtype_proportions[jSSc_subjects]),
+                    as.numeric(subtype_proportions[H_subjects]),
+                    conf.int = T))
+}
+
+# T-like:  jSSc 0.32, 2.17, 0.88%; healthy 0.22-0.43%; P = 0.23, median difference 0.55 percentage points
+# B-like:  jSSc 1.21-2.71%; healthy 0.29-1.59%; P = 0.63, median difference 0.79 percentage points
+# NK-like: jSSc 0.18-0.67%; healthy 0-0.92%; P = 1, median difference -0.01 percentage points
+# Minimum achievable P value for 3 vs. 4: 2/35 = 0.0571
+2 / choose(7, 3)
+```
