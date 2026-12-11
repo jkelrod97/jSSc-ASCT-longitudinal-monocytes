@@ -634,12 +634,12 @@ SSc_v_h_up_pathways <- SSc_v_h_up_pathways %>%
          "Number of genes" = "Count")
 
 # Set caption
-caption <- paste0("Pathways enriched in jSSc monocytes at baseline compared to healthy controls, identified by performing GSEA on the upregulated genes in Supplemental Table ", SSc_v_h_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
+caption <- paste0("Pathways enriched in jSSc monocytes at baseline compared to healthy controls, identified by pathway enrichment analysis (hypergeometric test) of the upregulated genes in Supplemental Table ", SSc_v_h_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
 
 # Get sheet #
 sheet_num <- length(wb$sheet_names) + 1
 # Generate sheet name
-sheet_name <- paste0("Table ", sheet_num, "꞉ jSSc v. healthy GSEA")
+sheet_name <- paste0("Table ", sheet_num, "꞉ jSSc-healthy pathways")
 
 # Row positions
 caption_row <- 1
@@ -852,12 +852,12 @@ up_pathways <- up_pathways %>%
          "Number of genes" = "Count")
 
 # Set caption
-caption <- paste0("Pathways with significant changes in activity in jSSc monocytes over time since ASCT, identified by performing GSEA on the genes in Supplemental Table ", long_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
+caption <- paste0("Pathways with significant changes in activity in jSSc monocytes over time since ASCT, identified by pathway enrichment analysis (hypergeometric test) of the genes in Supplemental Table ", long_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
 
 # Get sheet #
 sheet_num <- length(wb$sheet_names) + 1
 # Generate sheet name
-sheet_name <- paste0("Table ", sheet_num, "꞉ long. monocyte GSEA")
+sheet_name <- paste0("Table ", sheet_num, "꞉ long. mono. pathways")
 
 # Column positions
 left_col  <- 1
@@ -910,12 +910,12 @@ up_pathways_CD14 <- up_pathways_CD14 %>%
          "Number of genes" = "Count")
 
 # Set caption
-caption <- paste0("Pathways with significant changes in activity in jSSc CD14+ monocytes over time since ASCT, identified by performing GSEA on the genes in Supplemental Table ", CD14_long_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
+caption <- paste0("Pathways with significant changes in activity in jSSc CD14+ monocytes over time since ASCT, identified by pathway enrichment analysis (hypergeometric test) of the genes in Supplemental Table ", CD14_long_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
 
 # Get sheet #
 sheet_num <- length(wb$sheet_names) + 1
 # Generate sheet name
-sheet_name <- paste0("Table ", sheet_num, "꞉ long. CD14 mon. GSEA")
+sheet_name <- paste0("Table ", sheet_num, "꞉ long. CD14 pathways")
 
 # Column positions
 left_col  <- 1
@@ -968,12 +968,12 @@ up_pathways_CD16 <- up_pathways_CD16 %>%
          "Number of genes" = "Count")
 
 # Set caption
-caption <- paste0("Pathways with significant changes in activity in jSSc CD16+ monocytes over time since ASCT, identified by performing GSEA on the genes in Supplemental Table ", CD16_long_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
+caption <- paste0("Pathways with significant changes in activity in jSSc CD16+ monocytes over time since ASCT, identified by pathway enrichment analysis (hypergeometric test) of the genes in Supplemental Table ", CD16_long_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
 
 # Get sheet #
 sheet_num <- length(wb$sheet_names) + 1
 # Generate sheet name
-sheet_name <- paste0("Table ", sheet_num, "꞉ long. CD16 mon. GSEA")
+sheet_name <- paste0("Table ", sheet_num, "꞉ long. CD16 pathways")
 
 # Column positions
 left_col  <- 1
@@ -1150,12 +1150,12 @@ clus7_healthy_pathways <- clus7_healthy_pathways %>%
          "Number of genes" = "Count")
 
 # Set caption
-caption <- paste0("Pathways enriched among genes upregulated in jSSc cells at baseline relative to healthy control cells (left) and in healthy control cells relative to jSSc cells at baseline (right) within the CD14+ CCL2+ PPARG+ CCL7+ CD109+ monocyte sub-cluster (cluster 7), identified by performing GSEA on the genes in Supplemental Table ", clus7_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
+caption <- paste0("Pathways enriched among genes upregulated in jSSc cells at baseline relative to healthy control cells (left) and in healthy control cells relative to jSSc cells at baseline (right) within the CD14+ CCL2+ PPARG+ CCL7+ CD109+ monocyte sub-cluster (cluster 7), identified by pathway enrichment analysis (hypergeometric test) of the genes in Supplemental Table ", clus7_deg_table_num, " and sorted by p-value. Pathways with p-value < 0.05 are shown.")
 
 # Get sheet #
 sheet_num <- length(wb$sheet_names) + 1
 # Generate sheet name
-sheet_name <- paste0("Table ", sheet_num, "꞉ Cluster 7 GSEA")
+sheet_name <- paste0("Table ", sheet_num, "꞉ Cluster 7 pathways")
 
 # Column positions
 left_col  <- 1
