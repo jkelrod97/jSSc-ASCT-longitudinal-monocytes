@@ -2021,3 +2021,25 @@ ggplot(jaccard_df, aes(Var2, Var1, fill = value)) +
 ggsave(paste0(project_path, "figures/4_monocyte_longitudinal_analysis/pathway_jaccard.png"), jaccard_plot, width = 10, height = 7)
 ```
 
+We also have a look at M1/M2 markers
+
+```{r}
+m1_markers <- c("CD80", "CD86", "HLA-DRA", "HLA-DRB1")
+m2_markers <- c("CD163", "MRC1")
+
+# Pretty much no CD80 expression
+FeaturePlot(monocytes_r, "CD80", reduction = "wnn.umap", order = T)
+# CD86 looks pretty uniform across clusters
+FeaturePlot(monocytes_r, "CD86", reduction = "wnn.umap", order = T)
+# HLA-DRA - border between cd14 and cd16
+FeaturePlot(monocytes_r, "HLA-DRA", reduction = "wnn.umap", order = T, min.cutoff = 3, max.cutoff = 4, pt.size = 1, label = T, label.size = 14)
+# HLA-DRB1 - border between cd14 and cd16
+FeaturePlot(monocytes_r, "HLA-DRB1", reduction = "wnn.umap", order = T, min.cutoff = 3, max.cutoff = 4, pt.size = 1, label = T, label.size = 14)
+
+# CD163
+FeaturePlot(monocytes_r, "CD163", reduction = "wnn.umap", order = T, pt.size = 1)
+# MRC1 (CD206)
+FeaturePlot(monocytes_r, "MRC1", reduction = "wnn.umap", order = T, pt.size = 1)
+
+```
+
