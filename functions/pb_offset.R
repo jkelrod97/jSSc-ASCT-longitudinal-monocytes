@@ -22,6 +22,8 @@ library(patchwork)
 pb_offset <- function(seurat_obj,
                       sample_id_variable,
                       design_formula,
+                      assay = "RNA",
+                      layer = "counts",
                       subset = NULL) {
   # PB_OFFSET:
   # Function that runs pseudobulk-offset algorithm (based off of Lee & Han, 2024)
@@ -67,9 +69,9 @@ pb_offset <- function(seurat_obj,
   pb <- PseudobulkExpression(seurat_obj, 
                              group.by = sample_id_variable, 
                              return.seurat = F,
-                             layer = "counts",
+                             layer = layer,
                              method = "aggregate") %>% 
-    .[["RNA"]] %>% suppressWarnings()
+    .[[assay]] %>% suppressWarnings()
 
   # Restore original column names
   colnames(pb) <- original_colnames

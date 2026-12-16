@@ -2021,7 +2021,7 @@ ggplot(jaccard_df, aes(Var2, Var1, fill = value)) +
 ggsave(paste0(project_path, "figures/4_monocyte_longitudinal_analysis/pathway_jaccard.png"), jaccard_plot, width = 10, height = 7)
 ```
 
-We also have a look at M1/M2 markers
+We also have a look at M1/M2 markers, as well as protein differential expression in jSSc vs. healthy controls, as well as in jSSc over time since ASCT.
 
 ```{r}
 m1_markers <- c("CD80", "CD86", "HLA-DRA", "HLA-DRB1")
@@ -2041,5 +2041,24 @@ FeaturePlot(monocytes_r, "CD163", reduction = "wnn.umap", order = T, pt.size = 1
 # MRC1 (CD206)
 FeaturePlot(monocytes_r, "MRC1", reduction = "wnn.umap", order = T, pt.size = 1)
 
+# Run pb offset for baseline and healthy, where we are testing group membership (two-way comparison) rather than time coefficient.
+
+# This time we try with proteins
+DefaultAssay(monocytes_r) <- "DSB"
+SSc_v_h_PB_ADT <- pb_offset(subset(monocytes_r, group %in% c("baseline", "healthy")), "sample_id", ~health, assay = "ADT", layer = "counts")
+# Test DE
+SSc_v_h_PB_results_ADT <- SSc_v_h_PB_ADT$fit %>% test_de("healthSSc") %>% arrange(pval)
+
+# Fit offset pseudobulk model on protein data
+pbo_monocytes_r_ADT <- pb_offset(
+  seurat_obj = SSc_monocytes_r,
+  sample_id_variable = "sample_id",
+  design_formula = ~ subject + poly(timepoint),
+  assay = "ADT",
+  layer = "counts")
+
+# Test for significant effect of time since ASCT
+results_ADT <- test_de(pbo_monocytes_r_ADT$fit, `poly(timepoint)`) %>% 
+  arrange(pval)
 ```
 
